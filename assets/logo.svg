@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="opencode-plug logo">
+<rect width="512" height="512" rx="96" fill="#FFC61A"/>
+<path d="M372 256H540" stroke="#17150F" stroke-width="40"/>
+<g transform="translate(58 126) scale(1.44)"><rect x="0" y="34" width="74" height="26" rx="5" fill="#17150F"/><rect x="0" y="120" width="74" height="26" rx="5" fill="#17150F"/>
+<path d="M66 0h112c50 0 90 40 90 90s-40 90-90 90H66a14 14 0 0 1-14-14V14A14 14 0 0 1 66 0Z" fill="#FFFFFF" stroke="#17150F" stroke-width="12"/>
+<path d="M128 138 174 42" stroke="#E5431F" stroke-width="24" stroke-linecap="round"/></g>
+</svg>

@@ -1,0 +1,37 @@
+{
+  "name": "opencode-plug",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "List, switch, add, edit and delete OpenCode models from the terminal and from opencode mini",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/th3r-dev/opencode-plug.git"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "zsh-completion",
+    "models"
+  ],
+  "files": [
+    "src",
+    "completions"
+  ],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.6.7",
+    "@types/bun": "latest",
+    "typescript": "latest"
+  }
+}

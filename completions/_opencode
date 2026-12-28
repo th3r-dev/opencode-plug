@@ -1,0 +1,13 @@
+#compdef opencode
+
+_opencode_plug_models() {
+  local -a models
+  models=(${(f)"$(command opencode models 2>/dev/null)"})
+  compadd -M 'm:{a-zA-Z}={A-Za-z} l:|=* r:|=*' -a models
+}
+
+eval "$(command opencode --completions zsh | command sed -E '/--model\[|\)-m\[/ s/:value:/:model:_opencode_plug_models/')"
+
+if [[ "${zsh_eval_context[-1]}" == "loadautofunc" ]]; then
+  _opencode "$@"
+fi
