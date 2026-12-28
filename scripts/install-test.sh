@@ -41,9 +41,18 @@ wait_for() {
 }
 
 has_plugin() { opencode plugin list | grep -q '^opencode-plug '; }
-has_command() { opencode api command.list | jq -e --arg name "$1" 'any(.data[]; .name == $name)'; }
-has_model() { opencode models | grep -qx "$1"; }
-session_model() { opencode api session.get --param sessionID="$1" | jq -r '(.data // .).model | "\(.providerID)/\(.id)"'; }
+has_command() {
+  local name="$1"
+  opencode api command.list | jq -e --arg name "$name" 'any(.data[]; .name == $name)'
+}
+has_model() {
+  local model="$1"
+  opencode models | grep -qx "$model"
+}
+session_model() {
+  local id="$1"
+  opencode api session.get --param sessionID="$id" | jq -r '(.data // .).model | "\(.providerID)/\(.id)"'
+}
 
 opencode plugin add "$spec"
 wait_for "plugin is listed" has_plugin

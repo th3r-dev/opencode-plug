@@ -28,9 +28,7 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq zsh
       - name: Install OpenCode
-        run: |
-          curl -fsSL https://opencode.ai/install | bash
-          echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
+        run: npm install --global @opencode/cli@latest
       - run: bun install --frozen-lockfile --ignore-scripts
       - run: bun run typecheck
       - run: bun test
@@ -48,9 +46,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install OpenCode
-        run: |
-          curl -fsSL https://opencode.ai/install | bash
-          echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
+        run: npm install --global @opencode/cli@latest
       - name: Install this commit as a plugin and call it
         env:
           REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
