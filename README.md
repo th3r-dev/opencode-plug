@@ -2,6 +2,8 @@
 
 # opencode-plug
 
+[![release](https://github.com/th3r-dev/opencode-plug/actions/workflows/release.yml/badge.svg)](https://github.com/th3r-dev/opencode-plug/actions/workflows/release.yml)
+
 A plugin for [OpenCode](https://opencode.ai) that lists, switches, adds, edits and deletes models from the terminal. It
 works in `opencode mini` and in the full-screen app, and it adds Tab completion for `-m` in zsh.
 
@@ -29,23 +31,54 @@ fpath=(~/.zsh/completions $fpath)
 autoload -Uz compinit && compinit
 ```
 
-## Use
+## Use cases
 
-In your shell, `opencode mini -m <Tab>` lists every model. Part of a name is enough, so `opencode mini -m sol<Tab>` finds
-`openai/gpt-6.2-sol`. `--model` and `opencode run` work the same way.
+### Start on the right model without remembering its ID
 
-Inside OpenCode:
+Press Tab after `-m` to see every model. Part of a name is enough, so `opencode mini -m small<Tab>` finds
+`acme/chat-small-2026-11-preview`. `--model` and `opencode run` work the same way.
+
+![Pressing Tab after opencode mini -m lists every model](assets/tab-completion.png)
+
+### Give a long model ID a short name
+
+Run `/model-add` inside OpenCode and fill in the form:
+
+| Field | Example |
+|---|---|
+| Provider | `acme` |
+| Model ID | `chat-small-2026-11-preview` |
+| Short name | `fast` |
+| Display name | `Fast` |
+
+From then on, `opencode mini -m acme/fast` starts that model. The long name still works.
+
+### Switch models in the middle of a chat
+
+Use a small model for quick questions and a bigger one when the work gets harder, in the same session. `/model` lists
+every model, and `/model acme/fast` switches straight away.
+
+![The /model list inside opencode mini](assets/model-picker.png)
+
+### Try a new model before OpenCode lists it
+
+When a provider you already use releases a model, add its ID with `/model-add`. The plugin offers to switch to it as soon
+as OpenCode has loaded it.
+
+### Tidy up your config
+
+`/model-edit` renames a model and updates the settings that point to it, such as your default model. `/model-delete`
+removes one and asks first.
+
+## Commands
 
 | Command | What it does |
 |---|---|
 | `/model` | List every model and switch |
-| `/model sol` | Show only matches. If there's one, switch to it |
+| `/model small` | Show only matches. If there's one, switch to it |
 | `/model-add` | Add a model to a provider you already have |
 | `/model-edit` | Change a model's ID, short name or display name |
 | `/model-delete` | Delete a model from your config |
-
-`/model-add` also makes short names. Give it the provider's long model ID and a short name like `flash`, and you can use
-`provider/flash` everywhere.
 
 ## Good to know
 
@@ -86,6 +119,13 @@ bun run typecheck
 ```
 
 The tests need `zsh` and `opencode` on your `PATH`. [flow.md](flow.md) describes what each command does, step by step.
+
+`scripts/install-test.sh github:th3r-dev/opencode-plug` installs the plugin into a throwaway OpenCode, calls `/model` and
+checks that the session switched. CI runs it on Linux and macOS for every pull request, and once a week against the
+newest OpenCode.
+
+To release, raise `version` in `package.json` and merge to `main`. When CI passes, the version is published to
+[GitHub Packages](https://github.com/th3r-dev/opencode-plug/pkgs/npm/opencode-plug) and as a GitHub release.
 
 ## License
 
