@@ -1,6 +1,6 @@
 {
   "name": "opencode-plug",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "List, switch, add, edit and delete OpenCode models from the terminal and from opencode mini",
@@ -30,8 +30,12 @@
     "jsonc-parser": "^3.3.1"
   },
   "devDependencies": {
+    "@opencode/cli": "2.6.7",
     "@opencode/plugin": "2.6.7",
     "@types/bun": "latest",
     "typescript": "latest"
-  }
+  },
+  "trustedDependencies": [
+    "@opencode/cli"
+  ]
 }
