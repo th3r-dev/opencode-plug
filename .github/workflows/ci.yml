@@ -4,8 +4,6 @@ on:
   pull_request:
   workflow_call:
   workflow_dispatch:
-  schedule:
-    - cron: "17 3 * * 1"
 
 permissions:
   contents: read
@@ -28,9 +26,6 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq zsh
       - run: bun install --frozen-lockfile --ignore-scripts
-      - name: Use the newest OpenCode in the weekly run
-        if: github.event_name == 'schedule'
-        run: bun update --latest --ignore-scripts @opencode/cli
       - name: Set up OpenCode
         run: |
           node node_modules/@opencode/cli/postinstall.mjs
@@ -52,9 +47,6 @@ jobs:
           persist-credentials: false
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - run: bun install --frozen-lockfile --ignore-scripts
-      - name: Use the newest OpenCode in the weekly run
-        if: github.event_name == 'schedule'
-        run: bun update --latest --ignore-scripts @opencode/cli
       - name: Set up OpenCode
         run: |
           node node_modules/@opencode/cli/postinstall.mjs

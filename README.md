@@ -121,8 +121,8 @@ bun run typecheck
 The tests need `zsh` and `opencode` on your `PATH`. [flow.md](flow.md) describes what each command does, step by step.
 
 `scripts/install-test.sh github:th3r-dev/opencode-plug` installs the plugin into a throwaway OpenCode, calls `/model` and
-checks that the session switched. CI runs it on Linux and macOS for every pull request, and once a week against the
-newest OpenCode.
+checks that the session switched. CI runs it on Linux and macOS for every pull request. Dependabot checks for a new
+OpenCode version every week and opens a pull request, so CI tests that too.
 
 To release, raise `version` in `package.json` and merge to `main`. When CI passes, the version is published to
 [GitHub Packages](https://github.com/th3r-dev/opencode-plug/pkgs/npm/opencode-plug) and as a GitHub release.
